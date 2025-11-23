@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Upload - Mini WeTransfer Clone</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="upload-card">
+            <h1>📤 Upload File</h1>
+            <p class="subtitle">Select a file to upload directly to S3</p>
+            
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="fileInput" hidden>
+                <div class="upload-placeholder">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>Click to select a file or drag and drop</p>
+                    <span class="file-hint">Supports all file types</span>
+                </div>
+            </div>
+            
+            <div class="file-info" id="fileInfo" style="display: none;">
+                <div class="file-details">
+                    <span class="file-name" id="fileName"></span>
+                    <span class="file-size" id="fileSize"></span>
+                </div>
+                <button class="btn-remove" id="removeBtn">✕</button>
+            </div>
+            
+            <button class="btn-upload" id="uploadBtn" disabled>
+                <span id="uploadBtnText">Upload File</span>
+            </button>
+            
+            <div class="progress-container" id="progressContainer" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">0%</span>
+            </div>
+            
+            <div class="status-message" id="statusMessage"></div>
+            
+            <div class="download-section" id="downloadSection" style="display: none;">
+                <h3>📥 Download Link</h3>
+                <p class="download-info">Your file is ready! Share this link (valid for 5 minutes):</p>
+                <div class="download-url-container">
+                    <input type="text" id="downloadUrl" readonly class="download-url-input">
+                    <button class="btn-copy" id="copyBtn" title="Copy to clipboard">📋 Copy</button>
+                </div>
+                <a href="#" id="downloadLink" target="_blank" class="btn-download-link">🔗 Open Download Link</a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+
