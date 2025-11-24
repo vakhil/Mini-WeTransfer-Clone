@@ -29,7 +29,7 @@ def setup_lifecycle_rule():
     lifecycle_configuration = {
         'Rules': [
             {
-                'Id': 'DeleteTempFilesAfter1Day',
+                'ID': 'DeleteTempFilesAfter1Day',
                 'Status': 'Enabled',
                 'Filter': {
                     'Prefix': 'temp/'
@@ -47,17 +47,18 @@ def setup_lifecycle_rule():
             existing_config = s3_client.get_bucket_lifecycle_configuration(Bucket=S3_BUCKET_NAME)
             existing_rules = existing_config.get('Rules', [])
             
-            # Check if rule already exists
-            rule_exists = any(rule.get('Id') == 'DeleteTempFilesAfter1Day' for rule in existing_rules)
-            
-            if rule_exists:
-                print(f"⚠️  Lifecycle rule 'DeleteTempFilesAfter1Day' already exists!")
-                print("   If you want to update it, delete the existing rule first in AWS Console.")
-                return
+            # Remove any rule with same ID to avoid duplicates
+            filtered_rules = [
+                rule for rule in existing_rules
+                if rule.get('ID') != 'DeleteTempFilesAfter1Day' and rule.get('Id') != 'DeleteTempFilesAfter1Day'
+            ]
+            removed_count = len(existing_rules) - len(filtered_rules)
+            if removed_count > 0:
+                print(f"🧹 Removed {removed_count} existing rule(s) with ID 'DeleteTempFilesAfter1Day'")
             
             # Merge with existing rules
-            lifecycle_configuration['Rules'].extend(existing_rules)
-            print(f"📋 Found {len(existing_rules)} existing rule(s), will merge with new rule...")
+            lifecycle_configuration['Rules'].extend(filtered_rules)
+            print(f"📋 Found {len(filtered_rules)} existing rule(s), will merge with new rule...")
             
         except ClientError as e:
             if e.response['Error']['Code'] != 'NoSuchLifecycleConfiguration':
