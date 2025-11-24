@@ -16,12 +16,18 @@ CORS(app, resources={
     }
 })
 
-# AWS Configuration
-AWS_ACCESS_KEY_ID = os.getenv('AWS_ACCESS_KEY_ID', '***REMOVED***')
-AWS_SECRET_ACCESS_KEY = os.getenv('AWS_SECRET_ACCESS_KEY', '***REMOVED***')
+# AWS Configuration (must be provided via environment variables)
+AWS_ACCESS_KEY_ID = os.getenv('AWS_ACCESS_KEY_ID')
+AWS_SECRET_ACCESS_KEY = os.getenv('AWS_SECRET_ACCESS_KEY')
 AWS_REGION = os.getenv('AWS_REGION', 'us-east-1')
 S3_BUCKET_NAME = os.getenv('S3_BUCKET_NAME', 'project-file-sharer')
 S3_KEY_PREFIX = os.getenv('S3_KEY_PREFIX', 'temp/')
+
+if not AWS_ACCESS_KEY_ID or not AWS_SECRET_ACCESS_KEY:
+    raise RuntimeError(
+        "Missing AWS credentials. Please set AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY "
+        "via environment variables or a .env file."
+    )
 
 # Initialize S3 client
 s3_client = boto3.client(
